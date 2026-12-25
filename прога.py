@@ -1,7 +1,7 @@
 from tkinter import *
 from datetime import datetime
 
-cars = ["Веста пахана Кости", "Феррари Аланы Кащбековны", "Мазератти Изабеллы", "Велосипед Кулаева"]
+cars = ["Веста пахана Кости", "Феррари Аланы Казбековны", "Мазератти Изабеллы", "Велосипед Кулаева"]
 
 
 class Trip:
@@ -119,6 +119,28 @@ class Form1:
 
     def zapustit(self):
         self.okno.mainloop()
+class Form2:
+    def __init__(self, roditel, car, poezdki):
+        self.okno = Toplevel(roditel)
+        self.okno.title("Поездки: " + car)
+        self.okno.geometry("500x300")
+
+        Label(self.okno, text="Все поездки машины " + car).pack()
+
+        self.spisok = Listbox(self.okno, width=60)
+        self.spisok.pack()
+        for t in poezdki:
+            self.spisok.insert(END, t.stroka_itogo())
+
+
+def vremya(sek):
+    sek = int(sek)
+    return str(sek // 3600) + ":" + str((sek % 3600) // 60) + ":" + str(sek % 60)
+
+
+park = CarPark()
+f1 = Form1(park)
+f1.zapustit()
 
 
 
